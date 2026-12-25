@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unnati Das</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e0e;--card:#161616;--ink:#f2f2f0;--mute:#8d8d89;--line:#ffffff1f;color-scheme:dark}
+:root[data-theme=light]{--bg:#f4f4f2;--card:#fff;--ink:#0e0e0e;--mute:#6b6b67;--line:#0000001f;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 'Inter Tight',system-ui,sans-serif;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;transition:.25s}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{max-width:1150px;margin:auto;padding:20px 20px 120px}
+h1{font-size:clamp(2.8rem,13.5vw,11rem);font-weight:800;letter-spacing:-.065em;line-height:.9;text-transform:uppercase;white-space:nowrap;margin:8vh 0 24px}
+h1 span{display:inline-block;transition:transform .25s,font-weight .25s}
+h1 span:hover{transform:translateY(-10px);font-weight:300}
+h2{font-size:clamp(2.4rem,8vw,5.5rem);text-transform:uppercase;letter-spacing:-.05em;line-height:1;margin:110px 0 26px}
+.mute{color:var(--mute)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.box{border:1px solid var(--line);border-radius:14px;padding:24px}
+.wide{grid-column:span 2}
+.big{font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.035em}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin-top:40px;padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:run 28s linear infinite}
+.marquee:hover div{animation-play-state:paused}
+.marquee span{font-size:1.5rem;margin-right:48px}
+@keyframes run{to{transform:translateX(-50%)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.cover{height:300px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:20px;overflow:hidden;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),#ffffff24,transparent 60%),#1b1b1b;color:#f2f2f0}
+.cover button{border-color:#ffffff40;font-size:.85rem;padding:6px 12px}
+.cover button:hover,.cover button[aria-pressed=true]{background:#fff;color:#000}
+.huge{font-size:5.5rem;font-weight:800;letter-spacing:-.06em;line-height:1}
+input[type=range]{width:min(280px,80%);accent-color:#fff}
+.ring{position:absolute;border:1px solid #ffffff30;border-radius:50%;transition:transform .6s}
+.cover:hover .ring{transform:scale(1.35)}
+.blur{filter:blur(9px);transition:.5s;user-select:none}
+.cover:hover .blur{filter:blur(3px)}
+.info{padding:20px}
+.info h3{font-size:2rem;letter-spacing:-.04em;margin-bottom:4px}
+.drawer{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.35s}
+.drawer>div{overflow:hidden}
+.drawer.open{grid-template-rows:1fr;visibility:visible}
+.drawer li{margin-top:6px}
+ul{padding-left:18px}
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:9;white-space:nowrap}
+.dock a,.dock button{padding:8px 12px;border:0;border-radius:9px;font-size:.9rem}
+.dock a:hover{background:var(--ink);color:var(--bg)}
+.mail{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(1.1rem,3.6vw,2.4rem);overflow-wrap:anywhere}
+.mail button{font-size:.9rem}
+@media(max-width:760px){.bento{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}}
+@media(max-width:460px){.dock a,.dock button{padding:8px 7px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+h1 .gap{width:.32em}
+.full{grid-column:1/-1}
+.info p{font-size:1.1rem}
+.info .detail{color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.5;margin-top:18px;max-width:58ch;overflow-wrap:anywhere}
+.under{text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+.radar{position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid #ffffff30;background:conic-gradient(#ffffff35,transparent 70deg);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beat{animation:beat .7s ease infinite alternate}
+@keyframes beat{to{transform:scale(1.12)}}
+.sign{text-align:center;font-size:1.25rem;font-weight:800;color:var(--ink);margin-top:90px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect}=React;
+
+function Score(){
+ const [n,set]=useState(92);
+ const tier=n>=85?"Market-Ready":n>=65?"Resume-Ready":n>=40?"Lacking":"Total Trash";
+ return <>
+  <div className="huge">{n}</div><div>{tier}</div>
+  <input type="range" min="0" max="100" value={n} onChange={e=>set(+e.target.value)} aria-label="Preview score tiers"/>
+  <small>Drag to see the verdicts</small>
+ </>;
+}
+function Crafts(){
+ const all={Jewellery:"Jadau, Polki, Gold",Bronzes:"Chola and Bastar Dokra",Horology:"Vintage dials",Textiles:"Banarasi and silk"};
+ const [c,set]=useState("Jewellery");
+ return <>
+  <div className="huge" style={{fontSize:"3.4rem"}}>{c}</div><div>{all[c]}</div>
+  <div className="row" style={{justifyContent:"center"}}>{Object.keys(all).map(k=><button key={k} aria-pressed={c===k} onClick={()=>set(k)}>{k}</button>)}</div>
+ </>;
+}
+const Trend=()=><>
+ {[120,200,280,360].map(s=><i className="ring" key={s} style={{width:s,height:s}}/>)}
+ <div className="huge" style={{fontSize:"3.6rem"}}>Earth,<br/>in trends.</div>
+</>;
+const Secret=()=><><div className="huge blur" aria-hidden="true">भारत</div><div>Unpublished</div></>;
+
+const LINKEDIN="https://www.linkedin.com/in/unnati-das-802621380/";
+
+function Radar(){return <><i className="radar"/><div className="huge" style={{fontSize:"3.6rem",position:"relative"}}>ResQX</div><div style={{position:"relative"}}>Scanning for survivors</div></>}
+function Panic(){
+ const [on,set]=useState(false);
+ return <><div className={"huge"+(on?" beat":"")}>{on?"Alert!":"♥"}</div>
+  <button aria-pressed={on} onClick={()=>set(!on)}>{on?"Reset":"Press the panic button"}</button></>;
+}
+
+const PROJECTS=[
+ {name:"RepoJudge",tags:["Web","AI"],Cover:Score,url:"https://repo-judge.vercel.app/",code:"https://github.com/unnatied-web/repo-judge",
+  line:"Full-stack static code architecture auditor and AI recruiter review web app built with Next.js and TypeScript (deployed on Vercel).",
+  detail:"Combines custom DSA and static-analysis engines (AST complexity scoring, directed graphs, duplicate hashing, LRU cache, max-heap), security/CI-CD/OSV checks, Web Tree-sitter WASM AST support, and Groq/Gemini review verdicts. Self-audited up to an 89 score with interactive metrics, dependency graph, and checklist views."},
+ {name:"Virasat Verdict",tags:["Web","AI"],Cover:Crafts,url:"https://virasat-verdict.vercel.app/",code:"https://github.com/unnatied-web/virasat-verdict",
+  line:"Web platform for Indian heritage and antiques featuring artifact framing, marketplace views, and verification workflows.",
+  detail:"Built with Next.js, TypeScript, Supabase, and a Python FastAPI hybrid-RAG claim-graph engine (ai_engine), wired for Vercel serverless rewrites under /api/py, authentication, and structured verification tests."},
+ {name:"TerraTrend AI",tags:["AI","Data"],Cover:Trend,code:"https://github.com/Akshad2567/EarthScope-",
+  line:"AI-powered platform for analyzing Earth system trends, built for the NASA Space Apps Challenge 2026 (NIT Raipur). Team project.",
+  detail:"Focused on data-driven environmental and planetary trend exploration under competitive hackathon constraints, highlighting applied AI and analytics workflows."},
+ {name:"ResQX Rover",tags:["Hardware"],Cover:Radar,post:true,
+  line:"Disaster-zone search-and-rescue rover built for the Navonmesh 26 national-level hackathon (SSIPMT × Qualcomm, Sept 2026). Finalist.",
+  detail:"Designed to navigate collapsed or hazardous environments using body heat mapping, voice detection, human-odor and fire sensors, an ESP32-CAM feed, and a laptop control interface receiving live telemetry every second."},
+ {name:"Patient Visit Monitor Robot",tags:["Hardware","AI"],Cover:Panic,post:true,
+  line:"Patient visit monitor and secure-room entry system built for SSIPMT's IDEA Innovation Lab Project Development Competition 5.0. Finalist.",
+  detail:"Combines Python 3 and OpenCV (Haar Cascade + LBPH) facial recognition with an Arduino UNO R3, HC-SR04 ultrasonic sensor, 16×2 I2C LCD, buzzer, and panic button over pySerial, paired with pyttsx3 voice alerts, occupancy and 30-minute post-visit tracking, and ntfy.sh mobile push notifications."},
+ {name:"Indian Roblox Game",tags:["Creative"],Cover:Secret,
+  line:"Unpublished interactive experience representing Indian aesthetics, food cuisine, art, songs, and dance styles.",
+  detail:"Kept private for now, so mechanics, scripts and studio details aren't shared. Built with a local-first testing workflow before Git pushes."}
+];
+const STACK=["Python","Java","JavaScript","C","SQL","HTML","CSS","PHP","TypeScript","React.js","Next.js","FastAPI","Supabase","OpenCV","Raspberry Pi","Arduino","ESP32","PyTorch","LLM","Generative & Agentic AI","DBMS","DSA","OOP","VS Code"];
+const LINKS=[["GitHub","https://github.com/unnatied-web"],["LinkedIn",LINKEDIN]];
+
+function spot(e){
+ const r=e.currentTarget.getBoundingClientRect();
+ e.currentTarget.style.setProperty("--x",e.clientX-r.left+"px");
+ e.currentTarget.style.setProperty("--y",e.clientY-r.top+"px");
+}
+function Project({p}){
+ const [open,set]=useState(false);
+ return <article className={"card"+(open?" full":"")}>
+  <div className="cover" onMouseMove={spot}><p.Cover/></div>
+  <div className="info">
+   <h3>{p.name}</h3><p className="mute">{p.line}</p>
+   <div className={"drawer"+(open?" open":"")}><div>
+    <p className="detail">{p.detail}</p>
+   </div></div>
+   <div className="row" style={{marginTop:16}}>
+    <button aria-expanded={open} onClick={()=>set(!open)}>{open?"Close":"Case study"}</button>
+    {p.url&&<a className="under" href={p.url} target="_blank" rel="noreferrer">Open live site</a>}
+    {p.code&&<a className="under" href={p.code} target="_blank" rel="noreferrer">View code</a>}
+    {p.post&&<a className="under" href={LINKEDIN} target="_blank" rel="noreferrer">Post on LinkedIn</a>}
+   </div>
+  </div>
+ </article>;
+}
+function Mail({a}){
+ const [t,set]=useState("Copy");
+ const copy=()=>navigator.clipboard.writeText(a).then(()=>set("Copied"),()=>set("Select and copy")).finally(()=>setTimeout(()=>set("Copy"),2000));
+ return <div className="mail"><a href={"mailto:"+a}>{a}</a><button onClick={copy}>{t}</button></div>;
+}
+function App(){
+ const [theme,setTheme]=useState(()=>{try{return localStorage.getItem("theme")||"dark"}catch(e){return "dark"}});
+ const [f,setF]=useState("All");
+ useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem("theme",theme)}catch(e){}},[theme]);
+ return <main id="top">
+  <div className="row mute" style={{justifyContent:"space-between"}}><span>Raipur, India</span><span>Open to software and AI roles</span></div>
+  <h1 aria-label="Unnati Das">{[..."Unnati Das"].map((c,i)=><span key={i} aria-hidden="true" className={c===" "?"gap":""}>{c===" "?"\u00a0":c}</span>)}</h1>
+  <div className="bento">
+   <div className="box wide big">Inspired to create software and work with AI.</div>
+   <div className="box"><div className="huge">3x</div>Hackathon finalist</div>
+   <div className="box"><div className="big">AI intern</div><p className="mute">IBM SkillsBuild: AI, Data Science & Predictive Analysis</p></div>
+   <div className="box wide">B.Tech CSE (AI), Class of 2029<p className="mute">Shri Shankaracharya Institute of Professional Management and Technology (SSIPMT), Raipur</p></div>
+   <div className="box wide">Software Engineering. DSA. Generative AI.<p className="mute">AI Engineering and Data Science.</p></div>
+  </div>
+  <div className="marquee" aria-label={STACK.join(", ")}><div aria-hidden="true">{[...STACK,...STACK].map((s,i)=><span key={i}>{s}</span>)}</div></div>
+
+  <h2 id="work">Selected work</h2>
+  <div className="row" style={{marginBottom:14}}>{["All","Web","AI","Data","Hardware","Creative"].map(x=><button key={x} aria-pressed={f===x} onClick={()=>setF(x)}>{x}</button>)}</div>
+  <div className="work">{PROJECTS.filter(p=>f==="All"||p.tags.includes(f)).map(p=><Project key={p.name} p={p}/>)}</div>
+
+  <h2 id="contact">Let’s talk</h2>
+  <Mail a="unnati.das2025@ssipmt.com"/><Mail a="unnatied@gmail.com"/>
+  <div className="row" style={{marginTop:22}}>{LINKS.map(([n,u])=><a key={n} href={u} target="_blank" rel="noreferrer"><button tabIndex="-1">{n}</button></a>)}</div>
+
+  <footer className="sign">You Have Been Unnatied</footer>
+
+  <nav className="dock">
+   <a href="#top">Home</a><a href="#work">Work</a><a href="#contact">Contact</a>
+   <button onClick={()=>setTheme(theme==="dark"?"light":"dark")}>{theme==="dark"?"Light":"Dark"}</button>
+  </nav>
+ </main>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
